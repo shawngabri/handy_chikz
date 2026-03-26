@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Checkout — Handy Chikz. Review your cart, select colour and size, and place your order." />
+  <title>Checkout | Handy Chikz</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>" />
+</head>
+<body>
+
+<div id="nav-placeholder"></div>
+
+<!-- Page Hero -->
+<section class="page-hero" style="padding:48px 0">
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="index.html">Home</a>
+      <span class="breadcrumb-sep">›</span>
+      <span>Checkout</span>
+    </div>
+    <h1>Your Cart 🛒</h1>
+  </div>
+</section>
+
+<!-- Size Chart Modal -->
+<div class="size-chart-modal-overlay" id="size-chart-modal">
+  <div class="size-chart-modal">
+    <button class="modal-close" onclick="document.getElementById('size-chart-modal').classList.remove('open')">✕</button>
+    <h3>📏 Size Charts</h3>
+
+    <h4 style="margin:24px 0 12px;color:var(--rose-dk)">Women's Size Chart (inches)</h4>
+    <table class="size-table">
+      <thead>
+        <tr>
+          <th>Size</th>
+          <th>Chest</th>
+          <th>Waist</th>
+          <th>Hips</th>
+          <th>Length</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>XS</td><td>32–33</td><td>25–26</td><td>34–35</td><td>52</td></tr>
+        <tr><td>S</td><td>34–35</td><td>27–28</td><td>36–37</td><td>53</td></tr>
+        <tr><td>M</td><td>36–37</td><td>29–30</td><td>38–39</td><td>54</td></tr>
+        <tr><td>L</td><td>38–39</td><td>31–32</td><td>40–41</td><td>55</td></tr>
+        <tr><td>XL</td><td>40–41</td><td>33–34</td><td>42–43</td><td>56</td></tr>
+        <tr><td>2XL</td><td>42–44</td><td>35–37</td><td>44–46</td><td>57</td></tr>
+        <tr><td>3XL</td><td>45–47</td><td>38–40</td><td>47–49</td><td>58</td></tr>
+      </tbody>
+    </table>
+
+    <h4 style="margin:24px 0 12px;color:var(--rose-dk)">Children's Size Chart (inches)</h4>
+    <table class="size-table">
+      <thead>
+        <tr>
+          <th>Age</th>
+          <th>Height (cm)</th>
+          <th>Chest</th>
+          <th>Waist</th>
+          <th>Length (frock)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>0–6 mo</td><td>50–67</td><td>16–17</td><td>16–17</td><td>16</td></tr>
+        <tr><td>6–12 mo</td><td>67–76</td><td>17–18</td><td>17–18</td><td>18</td></tr>
+        <tr><td>1–2 yr</td><td>76–92</td><td>19–20</td><td>19–20</td><td>22</td></tr>
+        <tr><td>2–3 yr</td><td>92–98</td><td>20–21</td><td>20–21</td><td>25</td></tr>
+        <tr><td>4–5 yr</td><td>98–112</td><td>22–23</td><td>21–22</td><td>28</td></tr>
+        <tr><td>6–7 yr</td><td>112–122</td><td>24–25</td><td>22–23</td><td>32</td></tr>
+        <tr><td>8–9 yr</td><td>122–132</td><td>26–27</td><td>23–24</td><td>36</td></tr>
+        <tr><td>9–10 yr</td><td>132–140</td><td>28–29</td><td>24–25</td><td>39</td></tr>
+      </tbody>
+    </table>
+
+    <p style="font-size:.85rem;color:var(--taupe);margin-top:16px">
+      💡 <strong>Tip:</strong> All garments are made to your measurements! DM us on Instagram or WhatsApp for a perfect custom fit. These are standard reference sizes only.
+    </p>
+  </div>
+</div>
+
+<!-- Main Checkout -->
+<section class="section-pad" style="padding-top:48px">
+  <div class="container">
+
+    <!-- Empty State -->
+    <div id="empty-cart" style="display:none;text-align:center;padding:64px 0">
+      <div style="font-size:4rem;margin-bottom:24px">🛒</div>
+      <h2>Your Cart is Empty</h2>
+      <p style="color:var(--taupe);margin:16px 0 32px">Discover our handmade collections and add something beautiful.</p>
+      <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap">
+        <a href="women.html" class="btn btn-primary">Shop Women 🪷</a>
+        <a href="children.html" class="btn btn-outline">Shop Children 🎀</a>
+      </div>
+    </div>
+
+    <!-- Order Success -->
+    <div id="order-success" style="display:none;text-align:center;padding:64px 0">
+      <div class="success-icon" style="margin:0 auto 28px">✅</div>
+      <h2>Order Placed Successfully! 🌸</h2>
+      <p style="color:var(--taupe);max-width:480px;margin:16px auto 32px">
+        Thank you for your order! We'll reach out within 24 hours via WhatsApp / email to confirm details, collect your measurements and finalise your design.
+      </p>
+      <p style="color:var(--taupe);margin-bottom:32px">
+        📞 <a href="tel:6387584319" style="color:var(--rose)">6387584319</a> &nbsp;|&nbsp;
+        📸 <a href="https://instagram.com/handy_chikz" target="_blank" style="color:var(--rose)">@handy_chikz</a>
+      </p>
+      <a href="index.html" class="btn btn-primary">Back to Home</a>
+    </div>
+
+    <!-- Checkout Grid -->
+    <div id="checkout-content" class="checkout-grid">
+
+      <!-- LEFT: Forms -->
+      <div>
+
+        <!-- 1. Colour Selector Tool -->
+        <div class="color-tool">
+          <h3>🎨 Choose Your Colour</h3>
+          <p class="color-tool-subtitle">Select your preferred fabric colour — we'll match it to our available palette.</p>
+          <div class="color-palette">
+            <div class="color-swatch selected" style="background:#ffffff;border:2px solid #ddd" title="White"></div>
+            <div class="color-swatch" style="background:#f5dde0" title="Blush Pink"></div>
+            <div class="color-swatch" style="background:#c9727a" title="Rose"></div>
+            <div class="color-swatch" style="background:#a3565d" title="Deep Rose"></div>
+            <div class="color-swatch" style="background:#eedfc0" title="Ivory Gold"></div>
+            <div class="color-swatch" style="background:#c8a96e" title="Gold"></div>
+            <div class="color-swatch" style="background:#7bc4c4" title="Aqua Teal"></div>
+            <div class="color-swatch" style="background:#5b8db8" title="Periwinkle Blue"></div>
+            <div class="color-swatch" style="background:#2a6496" title="Royal Blue"></div>
+            <div class="color-swatch" style="background:#7a5c9e" title="Violet"></div>
+            <div class="color-swatch" style="background:#4caf50" title="Mint Green"></div>
+            <div class="color-swatch" style="background:#2e7d32" title="Bottle Green"></div>
+            <div class="color-swatch" style="background:#ff9800" title="Marigold"></div>
+            <div class="color-swatch" style="background:#e91e63" title="Magenta Pink"></div>
+            <div class="color-swatch" style="background:#795548" title="Brown"></div>
+            <div class="color-swatch" style="background:#607d8b" title="Steel Blue"></div>
+            <div class="color-swatch" style="background:#263238" title="Charcoal Black"></div>
+            <div class="color-swatch" style="background:#ffd700" title="Canary Yellow"></div>
+          </div>
+          <div class="selected-color-display">
+            <div class="selected-color-box" style="background:#ffffff;border:2px solid #ddd"></div>
+            <div>
+              <div style="font-family:var(--font-ui);font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;color:var(--taupe)">Selected Colour</div>
+              <div class="selected-color-name">White</div>
+            </div>
+          </div>
+          <p style="font-size:.8rem;color:var(--taupe);margin-top:12px">💡 Don't see your preferred shade? Note it in Special Instructions below.</p>
+        </div>
+
+        <!-- 2. Size Selector -->
+        <div class="checkout-section">
+          <h3>📏 Select Your Size</h3>
+
+          <button class="size-chart-toggle" onclick="document.getElementById('size-chart-modal').classList.add('open')">
+            📋 View Full Size Chart
+          </button>
+
+          <div style="margin-bottom:20px">
+            <label class="form-label" style="margin-bottom:12px;display:block">Women's Sizes</label>
+            <div class="size-options" id="womens-sizes">
+              <div class="size-option" data-size="XS">XS</div>
+              <div class="size-option selected" data-size="S">S</div>
+              <div class="size-option" data-size="M">M</div>
+              <div class="size-option" data-size="L">L</div>
+              <div class="size-option" data-size="XL">XL</div>
+              <div class="size-option" data-size="2XL">2XL</div>
+              <div class="size-option" data-size="3XL">3XL</div>
+              <div class="size-option" data-size="custom">Custom Measurements</div>
+            </div>
+          </div>
+
+          <div>
+            <label class="form-label" style="margin-bottom:12px;display:block">Children's Ages</label>
+            <div class="size-options" id="kids-sizes">
+              <div class="size-option" data-size="0-6mo">0–6 mo</div>
+              <div class="size-option" data-size="6-12mo">6–12 mo</div>
+              <div class="size-option" data-size="1-2yr">1–2 yr</div>
+              <div class="size-option" data-size="2-3yr">2–3 yr</div>
+              <div class="size-option" data-size="4-5yr">4–5 yr</div>
+              <div class="size-option" data-size="6-7yr">6–7 yr</div>
+              <div class="size-option" data-size="8-9yr">8–9 yr</div>
+              <div class="size-option" data-size="9-10yr">9–10 yr</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Delivery Details -->
+        <div class="checkout-section">
+          <h3>📦 Delivery Details</h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">First Name *</label>
+              <input type="text" class="form-input" id="del-fname" placeholder="First name" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Last Name *</label>
+              <input type="text" class="form-input" id="del-lname" placeholder="Last name" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Phone / WhatsApp *</label>
+            <input type="tel" class="form-input" id="del-phone" placeholder="Your WhatsApp number" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email Address *</label>
+            <input type="email" class="form-input" id="del-email" placeholder="your@email.com" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Full Address *</label>
+            <textarea class="form-textarea" id="del-address" style="min-height:100px" placeholder="House/Flat No., Street, Area, Landmark..."></textarea>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">City *</label>
+              <input type="text" class="form-input" id="del-city" placeholder="City" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">PIN Code *</label>
+              <input type="text" class="form-input" id="del-pin" placeholder="PIN Code" maxlength="6" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">State *</label>
+            <select class="form-select" id="del-state">
+              <option value="">Select state...</option>
+              <option value="UP" selected>Uttar Pradesh</option>
+              <option value="Delhi">Delhi</option>
+              <option value="MH">Maharashtra</option>
+              <option value="RJ">Rajasthan</option>
+              <option value="GJ">Gujarat</option>
+              <option value="WB">West Bengal</option>
+              <option value="KA">Karnataka</option>
+              <option value="TN">Tamil Nadu</option>
+              <option value="MP">Madhya Pradesh</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- 4. Custom Measurements -->
+        <div class="checkout-section">
+          <h3>📐 Custom Measurements <span style="font-size:.8rem;font-weight:300;color:var(--taupe)">(Optional — for custom fit)</span></h3>
+          <p style="color:var(--taupe);font-size:.9rem;margin-bottom:20px">For a perfect fit, share your measurements. You can also send them later via WhatsApp.</p>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Chest / Bust (inches)</label>
+              <input type="text" class="form-input" placeholder='e.g. 36"' />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Waist (inches)</label>
+              <input type="text" class="form-input" placeholder='e.g. 30"' />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Hips (inches)</label>
+              <input type="text" class="form-input" placeholder='e.g. 38"' />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Length (inches)</label>
+              <input type="text" class="form-input" placeholder='e.g. 54"' />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Special Instructions / Design Notes</label>
+            <textarea class="form-textarea" id="special-notes" placeholder="Describe any special requests — embroidery style, sleeve length, neckline preference, occasion, etc."></textarea>
+          </div>
+        </div>
+
+        <!-- 5. Payment Method -->
+        <div class="checkout-section">
+          <h3>💳 Payment Method</h3>
+          <p style="color:var(--taupe);font-size:.9rem;margin-bottom:20px">We'll confirm payment details after reviewing your order.</p>
+
+          <div style="display:flex;flex-direction:column;gap:12px" id="payment-options">
+            <label style="display:flex;align-items:center;gap:12px;padding:14px 20px;border:1.5px solid var(--rose);border-radius:8px;cursor:pointer;background:var(--rose-lt)">
+              <input type="radio" name="payment" value="upi" checked style="accent-color:var(--rose)" />
+              <span style="font-family:var(--font-ui);font-size:.82rem;font-weight:600">📲 UPI / PhonePe / GPay / Paytm</span>
+            </label>
+            <label style="display:flex;align-items:center;gap:12px;padding:14px 20px;border:1.5px solid var(--cream-dk);border-radius:8px;cursor:pointer">
+              <input type="radio" name="payment" value="bank" style="accent-color:var(--rose)" />
+              <span style="font-family:var(--font-ui);font-size:.82rem;font-weight:600">🏦 Bank Transfer / NEFT</span>
+            </label>
+            <label style="display:flex;align-items:center;gap:12px;padding:14px 20px;border:1.5px solid var(--cream-dk);border-radius:8px;cursor:pointer">
+              <input type="radio" name="payment" value="cod" style="accent-color:var(--rose)" />
+              <span style="font-family:var(--font-ui);font-size:.82rem;font-weight:600">💵 Cash on Delivery (select cities)</span>
+            </label>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- RIGHT: Order Summary -->
+      <div class="order-summary">
+        <div class="checkout-section">
+          <h3>Order Summary</h3>
+
+          <div id="cart-items-list">
+            <!-- Dynamically filled -->
+          </div>
+
+          <div id="empty-summary" style="text-align:center;padding:32px 0;color:var(--taupe);display:none">
+            <div style="font-size:3rem;margin-bottom:16px">🛒</div>
+            <p>No items in cart yet</p>
+            <a href="women.html" style="color:var(--rose);font-family:var(--font-ui);font-size:.75rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;margin-top:8px;display:block">Browse Products →</a>
+          </div>
+
+          <div id="order-totals">
+            <div class="order-total-row">
+              <span style="font-family:var(--font-ui);font-size:.8rem;color:var(--taupe)">Subtotal</span>
+              <span id="subtotal-val" style="font-family:var(--font-display);font-size:1.1rem">₹0</span>
+            </div>
+            <div class="order-total-row">
+              <span style="font-family:var(--font-ui);font-size:.8rem;color:var(--taupe)">Shipping</span>
+              <span style="font-family:var(--font-ui);font-size:.8rem;color:var(--taupe)">Calculated after order</span>
+            </div>
+            <div class="order-total-row">
+              <span style="font-family:var(--font-ui);font-size:.8rem;color:var(--taupe)">Embroidery & Tailoring</span>
+              <span style="font-family:var(--font-ui);font-size:.8rem;color:var(--rose)">Included ✓</span>
+            </div>
+            <div class="order-total-row grand-total">
+              <span>Total</span>
+              <span id="grand-total-val">₹0</span>
+            </div>
+          </div>
+
+          <button id="place-order-btn" class="btn btn-primary" style="width:100%;justify-content:center;margin-top:24px">
+            Place Order 🌸
+          </button>
+
+          <p style="text-align:center;font-size:.78rem;color:var(--taupe);margin-top:16px">
+            By placing an order you agree to our <a href="privacy.html" style="color:var(--rose)">Privacy Policy</a> and <a href="refund.html" style="color:var(--rose)">Refund Policy</a>.
+          </p>
+        </div>
+
+        <!-- Contact Reminder -->
+        <div style="background:var(--rose-lt);border-radius:var(--radius);padding:24px;text-align:center;margin-top:16px">
+          <p style="font-family:var(--font-ui);font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--rose-dk);margin-bottom:8px">Need Help?</p>
+          <p style="color:var(--taupe);font-size:.88rem;margin-bottom:12px">WhatsApp or DM us anytime</p>
+          <a href="tel:6387584319" style="color:var(--rose-dk);font-weight:600;font-family:var(--font-ui)">📞 6387584319</a>
+          <span style="color:var(--cream-dk);margin:0 8px">|</span>
+          <a href="https://instagram.com/handy_chikz" target="_blank" style="color:var(--rose-dk);font-weight:600;font-family:var(--font-ui)">📸 Instagram</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div id="footer-placeholder"></div>
+
+<script src="components.js"></script>
+<script src="script.js"></script>
+<script>
+// ── Render cart items ──────────────────────
+function renderCart() {
+  const items = cart.items;
+  const listEl = document.getElementById('cart-items-list');
+  const emptyEl = document.getElementById('empty-summary');
+  const contentEl = document.getElementById('checkout-content');
+  const emptyCartEl = document.getElementById('empty-cart');
+
+  if (!items.length) {
+    emptyCartEl.style.display = 'block';
+    contentEl.style.display = 'none';
+    return;
+  }
+
+  emptyCartEl.style.display = 'none';
+  contentEl.style.display = 'grid';
+  emptyEl.style.display = 'none';
+
+  listEl.innerHTML = items.map((item, i) => `
+    <div class="order-item">
+      <div class="order-item-thumb">${item.emoji || '👗'}</div>
+      <div class="order-item-info">
+        <div class="order-item-name">${item.name}</div>
+        <div class="order-item-meta">Qty: ${item.qty} · ${item.size}</div>
+        <div style="display:flex;gap:8px;margin-top:8px;align-items:center">
+          <button onclick="cart.updateQty(${i}, ${item.qty - 1}); renderCart();"
+            style="width:28px;height:28px;border-radius:50%;border:1px solid var(--cream-dk);font-size:.9rem;cursor:pointer;background:none">−</button>
+          <span style="font-family:var(--font-ui);font-size:.8rem;font-weight:600">${item.qty}</span>
+          <button onclick="cart.updateQty(${i}, ${item.qty + 1}); renderCart();"
+            style="width:28px;height:28px;border-radius:50%;border:1px solid var(--cream-dk);font-size:.9rem;cursor:pointer;background:none">+</button>
+          <button onclick="cart.remove(${i}); renderCart();"
+            style="margin-left:8px;color:var(--rose);font-size:.7rem;font-family:var(--font-ui);font-weight:600;letter-spacing:.1em;text-transform:uppercase;background:none;border:none;cursor:pointer">Remove</button>
+        </div>
+      </div>
+      <div class="order-item-price">₹${(item.price * item.qty).toLocaleString('en-IN')}</div>
+    </div>
+  `).join('');
+
+  const total = cart.total();
+  document.getElementById('subtotal-val').textContent = '₹' + total.toLocaleString('en-IN');
+  document.getElementById('grand-total-val').textContent = '₹' + total.toLocaleString('en-IN');
+}
+
+// ── Place order ──────────────────────────
+document.getElementById('place-order-btn').addEventListener('click', () => {
+  const fname = document.getElementById('del-fname').value.trim();
+  const phone = document.getElementById('del-phone').value.trim();
+  const email = document.getElementById('del-email').value.trim();
+  const address = document.getElementById('del-address').value.trim();
+
+  if (!fname || !phone || !email || !address) {
+    alert('Please fill in all required delivery details before placing your order.');
+    document.getElementById('del-fname').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return;
+  }
+
+  if (!cart.items.length) {
+    alert('Your cart is empty!');
+    return;
+  }
+
+  // Clear cart and show success
+  cart.items = [];
+  cart.save();
+
+  document.getElementById('checkout-content').style.display = 'none';
+  document.getElementById('order-success').style.display = 'block';
+  document.getElementById('order-success').scrollIntoView({ behavior: 'smooth', block: 'center' });
+});
+
+renderCart();
+</script>
+</body>
+</html>
